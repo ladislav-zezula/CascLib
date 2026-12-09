@@ -1248,11 +1248,15 @@ int main(int argc, char * argv[])
 #endif  // defined(_MSC_VER) && defined(_DEBUG)
 
 #ifdef LOAD_STORAGES_PLAYING_SPACE
+/*
     {
         CASC_OPEN_STORAGE_ARGS OpenArgs = {sizeof(CASC_OPEN_STORAGE_ARGS)};
+        CASC_FIND_DATA cf;
         ULONGLONG FileSize = 0;
         HANDLE hStorage;
+        HANDLE hFind;
         HANDLE hFile;
+        BOOL bFound = TRUE;
         BYTE Buffer[0x100];
 
         // Prepare the callbacks
@@ -1260,18 +1264,39 @@ int main(int argc, char * argv[])
         OpenArgs.dwFlags = CASC_FEATURE_ALLOW_DOWNLOAD;
 
         // Open the online storage
-        //if(CascOpenStorageEx(_T("d:\\Hry\\Diablo II Resurrected"), &OpenArgs, true, &hStorage))
-        if(CascOpenStorageEx(_T("e:\\Multimedia\\CASC\\Work*w3t*us*3fbc4e1570e9ce0296f3af20985e0d0d"), &OpenArgs, true, &hStorage))
+        if(CascOpenStorageEx(_T("d:\\Hry\\World of Warcraft*wowxptr"), &OpenArgs, false, &hStorage))
         {
-            if(CascOpenFile(hStorage, "data:data\\local\\sfx\\common\\barbarian\\bar_datewithdeath.flac", 0, CASC_OVERCOME_ENCRYPTED | CASC_OPEN_CKEY_ONCE, &hFile))
+            hFind = CascFindFirstFile(hStorage, NULL, &cf, _T("c:\\Tools64\\listfiles\\listfile.csv"));
+            if(hFind != NULL)
             {
-                CascReadFile(hFile, Buffer, sizeof(Buffer), NULL);
-                CascGetFileSize64(hFile, &FileSize);
-                CascCloseFile(hFile);
+                while(bFound)
+                {
+                    if(cf.dwFileDataId == 8647686)
+                    {
+                        if(CascOpenFile(hStorage, CASC_FILE_DATA_ID(cf.dwFileDataId), 0, CASC_OPEN_BY_FILEID, &hFile))
+                        {
+                            CascReadFile(hFile, Buffer, sizeof(Buffer), NULL);
+                            CascGetFileSize64(hFile, &FileSize);
+                            CascCloseFile(hFile);
+                        }
+
+                        if(CascOpenFile(hStorage, "Interface\\ICONS\\INV_Sword_1H_Filigreed_C_01_Bronze.blp", 0, 0, &hFile))
+                        {
+                            CascReadFile(hFile, Buffer, sizeof(Buffer), NULL);
+                            CascGetFileSize64(hFile, &FileSize);
+                            CascCloseFile(hFile);
+                        }
+                    }
+                    bFound = CascFindNextFile(hFind, &cf);
+                }
+                CascFindClose(hFind);
             }
+
+
             CascCloseStorage(hStorage);
         }
     }
+*/
 #endif
 
 #ifdef LOAD_STORAGES_CMD_LINE

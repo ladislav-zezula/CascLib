@@ -654,7 +654,9 @@ DWORD CASC_MIME::Load(char * data, CASC_MIME_RESPONSE & MimeResponse)
     // Special handling of HTTP responses
     if(MimeResponse.http_presence == FieldPresencePresent)
     {
-        // Avoid parsing of failed HTTP requests
+        // Avoid parsing data of failed HTTP requests
+        if(MimeResponse.http_code != 403)
+            return ERROR_ACCESS_DENIED;
         if(MimeResponse.http_code != 200)
             return ERROR_FILE_NOT_FOUND;
 

@@ -40,14 +40,14 @@ DWORD CascDecompress(LPBYTE pbOutBuffer, PDWORD pcbOutBuffer, LPBYTE pbInBuffer,
     {
         // Call zlib to decompress the data
         nResult = inflate(&z, Z_NO_FLUSH);
+        inflateEnd(&z);
+
         if(nResult == Z_OK || nResult == Z_STREAM_END)
         {
             // Give the size of the uncompressed data
             cbOutBuffer = z.total_out;
             dwErrCode = ERROR_SUCCESS;
         }
-
-        inflateEnd(&z);
     }
 
     // Give the caller the number of bytes needed
